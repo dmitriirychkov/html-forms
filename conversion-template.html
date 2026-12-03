@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Converter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            margin: 15px;
+        }
+
+        table {
+            width: 100%;
+            max-width: 900px;
+            border-spacing: 8px;
+        }
+
+        td {
+            padding: 3px;
+            vertical-align: middle;
+        }
+
+        td:first-child {
+            width: 190px;
+        }
+
+        input, select, textarea, button {
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        input[type="text"] {
+            width: 380px;
+        }
+
+        textarea {
+            width: 400px;
+            height: 85px;
+            resize: vertical;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid gray;
+        }
+
+        .template-format {
+            color: indianred;
+        }
+
+        .short-input {
+            max-width: 240px;
+        }
+
+        .folder-input {
+            max-width: 290px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>
+        <span style="color: blue">Administration</span>
+        --&gt;
+        <span style="color: darkmagenta">Dynamic Converter Admin</span>
+        --&gt;
+        Dynamic Converter New HTML Conversion Template Form
+    </p>
+
+    <form>
+        <table>
+
+            <tr>
+                <td><hr></td>
+                <td><hr></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="content-id">* Content ID</label>
+                </td>
+                <td>
+                    <input type="text" id="content-id"
+                           name="content-id" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="type">* Type</label>
+                </td>
+                <td>
+                    <select id="type" name="type" required>
+                        <option value="ADACCT">
+                            ADACCT - Acme Accounting Department
+                        </option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="title">* Title</label>
+                </td>
+                <td>
+                    <input type="text" id="title"
+                           name="title" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="filer">* Filer</label>
+                </td>
+                <td>
+                    <input type="text" id="filer"
+                           name="filer" value="sysadmin"
+                           class="short-input" required>
+
+                    <select name="filer-list" aria-label="Filer list">
+                        <option value="sysadmin">sysadmin</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="security-group">* Security Group</label>
+                </td>
+                <td>
+                    <select id="security-group"
+                            name="security-group" required>
+                        <option value="public">Public</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><hr></td>
+                <td><hr></td>
+            </tr>
+
+            <tr class="template-format">
+                <td>Template Format</td>
+                <td>
+                    <label>
+                        <input type="radio"
+                               name="template-format"
+                               value="html" checked>
+                        HTML Conversion Template
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="template-format"
+                               value="classic">
+                        Classic HTML Conversion Template
+                    </label>
+                </td>
+            </tr>
+
+            <tr>
+                <td><hr></td>
+                <td><hr></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="revision">* Revision</label>
+                </td>
+                <td>
+                    <input type="text" id="revision"
+                           name="revision" value="1"
+                           class="short-input" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="folder">Folder</label>
+                </td>
+                <td>
+                    <input type="text" id="folder"
+                           name="folder" class="folder-input">
+                    <button type="button">Browse...</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="hidden">Hidden</label>
+                </td>
+                <td>
+                    <select id="hidden" name="hidden">
+                        <option value=""></option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="comments">Comments</label>
+                </td>
+                <td>
+                    <textarea id="comments"
+                              name="comments"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="user-access-list">
+                        User Access List
+                    </label>
+                </td>
+                <td>
+                    <textarea id="user-access-list"
+                              name="user-access-list"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="trash-delete-old-name">
+                        Trash Delete Old Name
+                    </label>
+                </td>
+                <td>
+                    <textarea id="trash-delete-old-name"
+                              name="trash-delete-old-name"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="trash-delete-location">
+                        Trash Delete Location
+                    </label>
+                </td>
+                <td>
+                    <input type="text"
+                           id="trash-delete-location"
+                           name="trash-delete-location"
+                           class="folder-input">
+
+                    <button type="button">Browse...</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="trash-delete-date">
+                        Trash Delete Date
+                    </label>
+                </td>
+                <td>
+                    <input type="date"
+                           id="trash-delete-date"
+                           name="trash-delete-date">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="trash-deleter">Trash Deleter</label>
+                </td>
+                <td>
+                    <input type="text" id="trash-deleter"
+                           name="trash-deleter"
+                           class="short-input">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</body>
+</html>
+
